@@ -38,14 +38,14 @@ main{padding-bottom:env(safe-area-inset-bottom)}.top{padding-top:max(19px,env(sa
 </div><div class="actions"><p id="status" class="note" role="status"></p><button id="refresh" type="button">Refresh rate</button></div><p class="note">The indicative market rate refreshes every 15 seconds while this tab is visible and online. It is not a bank quote. Source: <a href="https://api.biquote.io/forex/eurzar" target="_blank" rel="noopener">biquote</a>. Only the currency pair is requested; pay and hours are never sent or saved.</p></section>
 <section id="hours"><div class="section-heading"><span class="section-id" aria-hidden="true">03</span><h2>Billable hours</h2></div><div id="weeks"></div><p class="note">Leave an override blank to use hours × hourly pay. Leave Week 5 blank for a four-week month.</p><p class="note">Entries are not saved. Reload to start over.</p></section><section id="tax"><div class="section-heading"><span class="section-id" aria-hidden="true">04</span><h2>South African tax estimate</h2></div>
 <p class="note">Individuals · SARS 2027 tax year (1 March 2026–28 February 2027)</p>
-<p class="note" id="taxHelp">Enter your hourly rate and weekly hours above. Pay Studio averages the weeks you fill in, then projects one year of gross pay. It ignores blank weeks and counts an explicit zero as a week. It uses the displayed exchange quote before any separate exchange adjustment. The estimate assumes no employer withholding or tax credits.</p>
+<label>Tax estimate method<select id="taxMethod" autocomplete="off"><option value="forecast">Variable-week forecast</option><option value="monthly">Monthly comparison</option></select></label><p id="monthHelp" class="note" hidden>Each card is treated as a separate monthly salary paid 12 times. To compare with a rand-only calculator, use “After tax, before FX adjustment”.</p><p class="note" id="taxHelp">Enter your hourly rate and weekly hours above. Pay Studio averages the weeks you fill in, then projects one year of gross pay. It ignores blank weeks and counts an explicit zero as a week. It uses the displayed exchange quote before any separate exchange adjustment. The estimate assumes no employer withholding or tax credits.</p>
 <details><summary>Tax assumptions and overrides</summary><div class="grid">
-<label>Paid weeks per year<input id="taxWeeks" inputmode="decimal" autocomplete="off" placeholder="52 if blank" aria-describedby="taxHelp"></label>
+<label id="weeksSetting">Paid weeks per year<input id="taxWeeks" inputmode="decimal" autocomplete="off" placeholder="52 if blank" aria-describedby="taxHelp"></label>
 <label>Age on 28 February 2027<select id="taxAge" autocomplete="off"><option value="under65">Under 65 (default)</option><option value="65to74">65–74</option><option value="75plus">75 or older</option></select></label>
-<label>Total annual taxable income override (R)<input id="taxIncome" inputmode="decimal" autocomplete="off" placeholder="Automatic if blank" aria-describedby="taxOverrideHelp"></label>
+<label id="incomeSetting">Total annual taxable income override (R)<input id="taxIncome" inputmode="decimal" autocomplete="off" placeholder="Automatic if blank" aria-describedby="taxOverrideHelp"></label>
 </div><p id="taxOverrideHelp" class="note">If you know your annual taxable income, override the projection with your total in rand, including other taxable income and after allowable deductions. The resulting average tax rate is used for this pay estimate; it does not allocate tax between income sources.</p></details>
 <p id="taxSummary" class="note" role="status"></p>
-<p class="note">Each pay scenario sets aside its share using the estimated average tax rate. The monthly average is shown for budgeting only. This is not a deduction by your client or a provisional-payment calculation. If no SA PAYE is withheld, <a href="https://www.sars.gov.za/types-of-tax/provisional-tax/" target="_blank" rel="noopener">provisional tax may apply</a>. The live rate is for estimating pay, not for converting income on a tax return. <a href="https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/" target="_blank" rel="noopener">SARS rates and rebates</a>.</p></section><footer class="footer">EUR / ZAR · Personal calculator</footer></div></main>
+<p class="note">The estimates are for budgeting only. This is not a deduction by your client or a provisional-payment calculation. If no SA PAYE is withheld, <a href="https://www.sars.gov.za/types-of-tax/provisional-tax/" target="_blank" rel="noopener">provisional tax may apply</a>. The live rate is for estimating pay, not for converting income on a tax return. <a href="https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/" target="_blank" rel="noopener">SARS rates and rebates</a>.</p></section><footer class="footer">EUR / ZAR · Personal calculator</footer></div></main>
 <script>
 const calc=(hrs, overrides, hourly, rate, fee, count)=>{
   const euros=hrs.slice(0,count).reduce((total,h,i)=>total+(overrides[i]??Math.round(h*hourly*100)/100),0);
@@ -82,6 +82,9 @@ function render(){
     const valid=payOK&&typed(hrs[i])&&typed(overrides[i]);
     el('w'+i).textContent=valid?'Week pay: '+fmt(o??Math.round(h*pay*100)/100,'EUR'):'Week pay: check input';
   }
+  const monthly=el('taxMethod').value==='monthly';
+  for(const id of ['taxHelp','weeksSetting','incomeSetting','taxOverrideHelp'])el(id).hidden=monthly;
+  el('monthHelp').hidden=!monthly;
   const weeksRaw=el('taxWeeks').value, incomeRaw=el('taxIncome').value;
   const paidWeeks=weeksRaw.trim()?num(weeksRaw):52;
   const billedWeeks=hrs.filter((h,i)=>h.trim()||overrides[i].trim()).length;
@@ -90,7 +93,7 @@ function render(){
   const income=incomeRaw.trim()?num(incomeRaw):annualAuto;
   const annual=individualTax2027(income,el('taxAge').value);
   const avgTax=annual===null?null:income===0?0:annual/income;
-  el('taxSummary').textContent=annual===null
+  el('taxSummary').textContent=monthly?'Monthly comparison assumes no employer withholding or additional tax credits.':annual===null
     ?'Enter pay and at least one week, or check your tax assumptions.'
     :(incomeRaw.trim()?'Annual taxable income used: ':'Projected annual taxable income: ')+fmt(income,'ZAR')
       +' · Estimated annual SARS tax: '+fmt(annual,'ZAR')+' · Monthly average: '+fmt(annual/12,'ZAR')
@@ -98,8 +101,10 @@ function render(){
   const rows=[4,5].map(n=>{
     const valid=payOK&&hrs.slice(0,n).every(typed)&&overrides.slice(0,n).every(typed);
     const result=valid?calc(hrs.map(x=>num(x)??0),overrides.map(num),pay,fxOK?rate:0,fxOK?adjustment:0,n):null;
-    const reserve=result&&fxOK&&avgTax!==null?Math.round(result.gross*avgTax*100)/100:null;
-    return '<div class="card"><strong>'+n+' weeks</strong><output class="net">'+(result&&fxOK?fmt(result.net,'ZAR'):'—')+'</output><div class="details">'+(result?fmt(result.euros,'EUR')+(fxOK?' billed · '+fmt(result.gross,'ZAR')+' before adjustment':' billed'):'Enter your hourly pay and check your inputs')+'</div>'+(result&&fxOK&&reserve!==null?'<div class="tax-net"><strong>After tax set-aside</strong><output class="net">'+fmt(result.net-reserve,'ZAR')+'</output><div class="details">'+fmt(reserve,'ZAR')+' set aside'+(reserve>result.net?' · set-aside exceeds this pay estimate':'')+'</div></div>':'')+'</div>';
+    const monthlyTax=monthly&&result&&fxOK?individualTax2027(result.gross*12,el('taxAge').value):null;
+    const reserve=monthly?(monthlyTax===null?null:Math.round(monthlyTax/12*100)/100):
+      (result&&fxOK&&avgTax!==null?Math.round(result.gross*avgTax*100)/100:null);
+    return '<div class="card"><strong>'+n+' weeks</strong><output class="net">'+(result&&fxOK?fmt(result.net,'ZAR'):'—')+'</output><div class="details">'+(result?fmt(result.euros,'EUR')+(fxOK?' billed · '+fmt(result.gross,'ZAR')+' before adjustment':' billed'):'Enter your hourly pay and check your inputs')+'</div>'+(result&&fxOK&&reserve!==null?'<div class="tax-net"><strong>After tax set-aside</strong><output class="net">'+fmt(result.net-reserve,'ZAR')+'</output><div class="details">'+fmt(reserve,'ZAR')+' set aside'+(reserve>result.net?' · set-aside exceeds this pay estimate':'')+'</div>'+(monthly?'<div class="details">After tax, before FX adjustment: '+fmt(result.gross-reserve,'ZAR')+'</div><div class="details">FX adjustment: '+fmt(result.gross-result.net,'ZAR')+'</div>':'')+'</div>':'')+'</div>';
   });
   el('results').innerHTML=rows.join('');
   el('applied').textContent=fxOK?'Rate used: '+(rate-adjustment).toFixed(4)+' ZAR per EUR'+(mode==='bank'?' (bank quote)':' after exchange adjustment')+'.':'Enter a valid exchange rate above the adjustment to see rand totals.';
@@ -126,12 +131,12 @@ async function refresh(){
 }
 el('refresh').addEventListener('click',refresh);
 document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',()=>render()));
-el('taxAge').value='under65';render();refresh();
+el('taxAge').value='under65';el('taxMethod').value='forecast';render();refresh();
 window.addEventListener('pageshow',event=>{
   if(!event.persisted)return;
   for(const k of ['hourly','fee','mode','manual'])el(k).value=state[k];
   for(const k of ['taxIncome','taxWeeks'])el(k).value='';
-  el('taxAge').value='under65';
+  el('taxAge').value='under65';el('taxMethod').value='forecast';
   for(let i=0;i<5;i++){el('h'+i).value='';el('o'+i).value='';}
   render();
 });

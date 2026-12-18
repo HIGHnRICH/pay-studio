@@ -22,3 +22,7 @@ Under Tax assumptions and overrides, adjust paid weeks and age or supply your to
 
 - [SARS individual rates and rebates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/)
 - [SARS provisional tax](https://www.sars.gov.za/types-of-tax/provisional-tax/)
+
+### Monthly comparison
+
+In **Tax**, choose **Monthly comparison**. Each card assumes its gross is paid 12 times, then divides the estimated annual SARS tax by 12. For a rand-only comparison, use **After tax, before FX adjustment**. Any FX adjustment appears separately. Switch back to the variable-week forecast for annual projections based on expected paid weeks. All entries reset on reload.
