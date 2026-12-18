@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>EUR to ZAR Pay Studio</title>
+<meta name="theme-color" content="#222120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pay Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./app.webmanifest">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;--ink:#222120;--surface:#2a2927;--line:#46413c;--white:#f3eee8;--muted:#c8c0b6;--metal:#d7b18a;background:#171716;color:var(--white)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#494745,#1a1918 53rem)}
+main{max-width:1140px;margin:auto;background:var(--ink);min-height:100vh;box-shadow:0 16px 90px #0007}
+.mast{position:relative;isolation:isolate;min-height:315px;display:flex;flex-direction:column;overflow:hidden;background:#363637;border-bottom:1px solid var(--line)}
+.facade{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.mast:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#19181740,#1c1b1bc2 49%,#2422218c),linear-gradient(0deg,#1c1b1a83,transparent 60%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px clamp(20px,5vw,52px);border-bottom:1px solid #f4e5d92b}.brand{font-weight:750;font-size:.96rem;letter-spacing:-.03em}.top nav{display:flex;flex-wrap:wrap;gap:1.15rem}.top a{text-decoration:none;color:var(--white)}.top a:hover{color:var(--metal)}
+.hero{display:grid;grid-template-columns:1fr minmax(13rem,2fr);align-items:end;gap:20px;padding:clamp(38px,7vw,75px) clamp(20px,5vw,52px) 36px;flex:1}.hero-copy{max-width:620px}.overline,.top nav,.index-label,.section-id,.card strong{font-size:.75rem;font-weight:680;text-transform:uppercase;letter-spacing:.18em}.overline,.section-id{color:var(--metal)}
+.index-big{font:500 clamp(44px,8vw,90px)/.92 "Arial Narrow",system-ui,sans-serif;color:var(--metal);letter-spacing:-.07em;font-variant-numeric:tabular-nums;display:block}.index-label{display:block;margin-top:12px;color:var(--muted)}
+h1,h2{font-family:"Aptos Narrow","Arial Narrow","Helvetica Neue",sans-serif;font-stretch:condensed;text-transform:uppercase}
+h1{font-size:clamp(32px,6vw,69px);letter-spacing:.105em;line-height:1.04;margin:.45rem 0}.hero p{margin:0;color:#e0d8ce}
+.content{max-width:1020px;margin:auto;padding:0 clamp(16px,5vw,52px) 20px}
+section{padding:25px 0 29px;border-bottom:1px solid var(--line);scroll-margin-top:10px}.section-heading{display:flex;align-items:baseline;gap:14px;margin:0 0 15px}
+h2{font-size:1.17rem;letter-spacing:.14em;margin:0}.results,.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:linear-gradient(125deg,#34302c,#2b2927 70%);border:1px solid #54493e;border-left:2px solid #a78667;padding:clamp(12px,2.6vw,24px);min-width:0}.card strong{color:#e4d9cc}
+.net{display:block;color:var(--metal);font-size:clamp(1.15rem,4vw,2.65rem);font-weight:640;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.12;margin:.45rem 0;overflow-wrap:anywhere}
+.details,.note,p{color:var(--muted)}.details,.note{font-size:.91rem}.note{margin:.65rem 0 0}.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 4px}.actions p{margin:0}
+a{color:var(--metal);text-underline-offset:.23em}label{display:block;font-size:.94rem;color:#e2d9cf;min-width:0}input,select,button{font:inherit}input,select{width:100%;color:var(--white);background:var(--surface);border:1px solid #61564b;border-radius:3px;min-height:44px;padding:8px 10px;margin-top:5px;min-width:0}input:disabled{opacity:.60}input::placeholder{color:#b7ada1}
+button{background:var(--metal);color:#201a15;border:1px solid var(--metal);border-radius:999px;padding:7px 15px;min-height:44px;cursor:pointer;font-weight:690}button:hover{background:#e5c5a5}button:disabled{opacity:.65;cursor:wait}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--metal);outline-offset:3px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:0;min-width:0;padding:10px;border:1px solid var(--line)}.row legend{padding:0 .35rem;color:var(--metal);font-size:.88rem}.row output{grid-column:1/-1;margin-top:.15rem}.row label{font-size:.83rem}
+#weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}.footer{font-size:.79rem;color:var(--muted);padding:15px 0 0;letter-spacing:.09em;text-transform:uppercase}
+[hidden]{display:none!important}
+@media (max-width:560px){.mast{min-height:250px}.hero{grid-template-columns:1fr;padding-top:28px;gap:12px}.index{display:flex;gap:10px;align-items:end}.index-big{font-size:38px}.index-label{margin:0}.top nav{gap:9px;letter-spacing:.08em}.grid{grid-template-columns:1fr}.results{gap:8px}.card{padding:10px}.details{font-size:.82rem}.overline,.top nav,.index-label,.section-id,.card strong{font-size:.75rem}}
+main{padding-bottom:env(safe-area-inset-bottom)}.top{padding-top:max(19px,env(safe-area-inset-top))}</style>
+<main><header class="mast"><svg class="facade" aria-hidden="true" viewBox="0 0 1100 365" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#8b8d8d"/><stop offset=".5" stop-color="#545454"/><stop offset="1" stop-color="#292626"/></linearGradient><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#242625"/><stop offset=".56" stop-color="#514a43"/><stop offset="1" stop-color="#9a8068"/></linearGradient><clipPath id="face"><path d="M0 0 H300 Q410 216 875 365 H0Z"/></clipPath></defs><path fill="url(#glass)" d="M0 0h1100v365H0z"/><path fill="url(#panel)" d="M0 0 H300 Q410 216 875 365 H0Z"/><g clip-path="url(#face)"><path fill="#aa917156" d="M0 132Q480 228 734 365H390Q100 231 0 208Z"/><g fill="none" stroke="#211e1c" stroke-width="2.6"><path d="M-410 8 Q-310 190 10 390"/><path d="M-360 8 Q-260 190 60 390"/><path d="M-310 8 Q-210 190 110 390"/><path d="M-260 8 Q-160 190 160 390"/><path d="M-210 8 Q-110 190 210 390"/><path d="M-160 8 Q-60 190 260 390"/><path d="M-110 8 Q-10 190 310 390"/><path d="M-60 8 Q40 190 360 390"/><path d="M-10 8 Q90 190 410 390"/><path d="M40 8 Q140 190 460 390"/><path d="M90 8 Q190 190 510 390"/><path d="M140 8 Q240 190 560 390"/><path d="M190 8 Q290 190 610 390"/><path d="M240 8 Q340 190 660 390"/><path d="M290 8 Q390 190 710 390"/><path d="M340 8 Q440 190 760 390"/><path d="M390 8 Q490 190 810 390"/><path d="M440 8 Q540 190 860 390"/><path d="M490 8 Q590 190 910 390"/><path d="M-90 -180 Q330 -124 880 262"/><path d="M-90 -137 Q330 -81 880 277"/><path d="M-90 -94 Q330 -38 880 291"/><path d="M-90 -51 Q330 5 880 305"/><path d="M-90 -8 Q330 48 880 320"/><path d="M-90 35 Q330 91 880 333"/><path d="M-90 78 Q330 134 880 348"/><path d="M-90 121 Q330 177 880 362"/><path d="M-90 164 Q330 220 880 376"/><path d="M-90 207 Q330 263 880 391"/><path d="M-90 250 Q330 306 880 405"/><path d="M-90 293 Q330 349 880 419"/><path d="M-90 336 Q330 392 880 434"/></g><path d="M0 28Q337 95 876 365" fill="none" stroke="#d0ad8977" stroke-width="1.2"/></g><path d="M298 0Q429 232 875 365" fill="none" stroke="#231f1d" stroke-width="3"/></svg><div class="top"><span class="brand">Pay Studio</span><nav aria-label="Calculator sections"><a href="#estimate">Estimate</a><a href="#rates">Rates</a><a href="#hours">Hours</a></nav></div><div class="hero"><div class="index"><span class="index-big">01</span><span class="index-label">Pay calculator</span></div><div class="hero-copy"><span class="overline">Euro / South African rand</span><h1>EUR to ZAR</h1><p>Turn your weekly hours into a rand estimate.</p></div></div></header><div class="content">
+<section id="estimate"><div class="section-heading"><span class="section-id" aria-hidden="true">01</span><h2>Pay estimate</h2></div><div class="results" id="results" aria-live="polite"></div><p class="note" id="applied"></p><p class="note">After the exchange adjustment, before taxes or any other fees. Your actual payout may differ.</p></section>
+<section id="rates"><div class="section-heading"><span class="section-id" aria-hidden="true">02</span><h2>Rates</h2></div><div class="grid">
+<label>Hourly pay (€)<input id="hourly" inputmode="decimal" autocomplete="off" placeholder="Enter hourly pay"></label><label>Exchange adjustment (R per €)<input id="fee" inputmode="decimal" autocomplete="off" placeholder="Optional"></label>
+<label>Rate to use<select id="mode"><option value="auto">Live market rate</option><option value="manual">Manual reference rate</option><option value="bank">Bank quote (adjustment included)</option></select></label>
+<label id="manualLabel" hidden><span id="manualTitle">Manual rate (R per €)</span><input id="manual" inputmode="decimal" autocomplete="off"></label>
+</div><div class="actions"><p id="status" class="note" role="status"></p><button id="refresh" type="button">Refresh rate</button></div><p class="note">The indicative market rate refreshes every 15 seconds while this tab is visible and online. It is not a bank quote. Source: <a href="https://api.biquote.io/forex/eurzar" target="_blank" rel="noopener">biquote</a>. Only the currency pair is requested; pay and hours are never sent or saved.</p></section>
+<section id="hours"><div class="section-heading"><span class="section-id" aria-hidden="true">03</span><h2>Billable hours</h2></div><div id="weeks"></div><p class="note">Leave an override blank to use hours × hourly pay. Leave Week 5 blank for a four-week month.</p><p class="note">Entries are not saved. Reload to start over.</p></section><footer class="footer">EUR / ZAR · Personal calculator</footer></div></main>
+<script>
+const calc=(hrs, overrides, hourly, rate, fee, count)=>{
+  const euros=hrs.slice(0,count).reduce((total,h,i)=>total+(overrides[i]??Math.round(h*hourly*100)/100),0);
+  return {euros,gross:euros*rate,net:euros*(rate-fee)};
+};
+const el=id=>document.getElementById(id);
+const state={hourly:'',fee:'',mode:'auto',manual:'',hrs:['','','','',''],overrides:['','','','','']};
+let reference=null;
+const fmt=(n,c)=>new Intl.NumberFormat('en-ZA',{style:'currency',currency:c}).format(n);
+const num=s=>{s=String(s).trim().replace(',','.');return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)&&Number.isFinite(Number(s))?Number(s):null;};
+const typed=s=>num(s)!==null||!String(s).trim();
+for(let i=0;i<5;i++)el('weeks').insertAdjacentHTML('beforeend','<fieldset class="row"><legend>Week '+(i+1)+'</legend><label>Hours<input inputmode="decimal" autocomplete="off" id="h'+i+'" placeholder="0"></label><label>Pay override (€)<input inputmode="decimal" autocomplete="off" id="o'+i+'" placeholder="Optional"></label><output class="details" id="w'+i+'"></output></fieldset>');
+for(const k of ['hourly','fee','mode','manual'])el(k).value=state[k];
+for(let i=0;i<5;i++){el('h'+i).value=state.hrs[i]??'';el('o'+i).value=state.overrides[i]??'';}
+function render(){
+  const mode=el('mode').value,hourly=el('hourly').value,fee=el('fee').value,manual=el('manual').value;
+  const hrs=Array.from({length:5},(_,i)=>el('h'+i).value),overrides=Array.from({length:5},(_,i)=>el('o'+i).value);
+  el('manualLabel').hidden=mode==='auto';
+  el('manualTitle').textContent=mode==='bank'?'Bank quote (R per €)':'Manual reference rate (R per €)';
+  el('fee').disabled=mode==='bank';
+  const rate=mode==='auto'?reference?.rate:num(manual), adjustment=mode==='bank'||!fee.trim()?0:num(fee), pay=num(hourly);
+  const fxOK=Number.isFinite(rate)&&rate>0&&adjustment!==null&&rate>adjustment;
+  const payOK=pay!==null;
+  for(let i=0;i<5;i++){
+    const h=num(hrs[i])??0,o=num(overrides[i]);
+    const valid=payOK&&typed(hrs[i])&&typed(overrides[i]);
+    el('w'+i).textContent=valid?'Week pay: '+fmt(o??Math.round(h*pay*100)/100,'EUR'):'Week pay: check input';
+  }
+  const rows=[4,5].map(n=>{
+    const valid=payOK&&hrs.slice(0,n).every(typed)&&overrides.slice(0,n).every(typed);
+    const result=valid?calc(hrs.map(x=>num(x)??0),overrides.map(num),pay,fxOK?rate:0,fxOK?adjustment:0,n):null;
+    return '<div class="card"><strong>'+n+' weeks</strong><output class="net">'+(result&&fxOK?fmt(result.net,'ZAR'):'—')+'</output><div class="details">'+(result?fmt(result.euros,'EUR')+(fxOK?' billed · '+fmt(result.gross,'ZAR')+' before adjustment':' billed'):'Enter your hourly pay and check your inputs')+'</div></div>';
+  });
+  el('results').innerHTML=rows.join('');
+  el('applied').textContent=fxOK?'Rate used: '+(rate-adjustment).toFixed(4)+' ZAR per EUR'+(mode==='bank'?' (bank quote)':' after exchange adjustment')+'.':'Enter a valid exchange rate above the adjustment to see rand totals.';
+}
+const quoteTime=stamp=>new Intl.DateTimeFormat('en-ZA',{timeZone:'Africa/Johannesburg',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(stamp))+' SAST';
+const quoteLabel=()=>reference.rate.toFixed(5)+' ZAR per EUR · '+quoteTime(reference.stamp);
+let pending=false;
+async function refresh(){
+  if(pending)return;
+  pending=true;el('refresh').disabled=true;
+  if(!reference)el('status').textContent='Checking the latest market quote…';
+  try{
+    const res=await fetch('https://biquote.io/api/EURZAR',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(7500)});
+    if(!res.ok)throw Error('HTTP');
+    const {symbol,mid,timestamp,stale,marketState}=await res.json();
+    const ms=Date.parse(timestamp);
+    if(symbol!=='EURZAR'||!Number.isFinite(mid)||mid<=0||!Number.isFinite(ms))throw Error('Invalid quote');
+    reference={rate:mid,stamp:timestamp};
+    const label=marketState==='closed'?'Market closed · Last quote':stale||Date.now()-ms>120000?'Older quote':'Market quote';
+    el('status').textContent=label+': '+quoteLabel()+'.';
+  }catch{
+    el('status').textContent=reference?'Feed unavailable · Last quote this session: '+quoteLabel()+'.':'Market quote unavailable. Enter a manual rate or bank quote.';
+  }finally{pending=false;el('refresh').disabled=false;render();}
+}
+el('refresh').addEventListener('click',refresh);
+document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',()=>render()));
+render();refresh();
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted)return;
+  for(const k of ['hourly','fee','mode','manual'])el(k).value=state[k];
+  for(let i=0;i<5;i++){el('h'+i).value='';el('o'+i).value='';}
+  render();
+});
+setInterval(()=>{if(!document.hidden&&el('mode').value==='auto')refresh();},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&el('mode').value==='auto')refresh();});
+el('mode').addEventListener('change',()=>{if(el('mode').value==='auto')refresh();});
+</script></html>
