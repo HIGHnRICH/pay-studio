@@ -14,9 +14,11 @@ Every fresh load starts blank. The page does not save or transmit your pay, hour
 
 Publish these static files together at the root of an HTTPS site. No dependencies, API key, or backend are needed. To run locally, open index.html in a browser. Local file handling varies on Android; the HTTPS site is the recommended phone experience.
 
-## Optional South African tax estimate
+## Automatic South African tax estimate
 
-The SARS 2027 individual brackets and age-based rebates cover 1 March 2026 to 28 February 2027. Enter annual taxable income in rand after allowable deductions, the age band at the end of the tax year, and expected annual PAYE if applicable. The remaining estimated tax is divided by 12 and subtracted from both monthly pay estimates. This is a budgeting estimate, not a tax return, an IRP6 calculation, or a withholding calculation. Live EUR/ZAR is separate from tax-return currency conversion. The inputs are never saved or sent.
+Enter pay and weekly hours; no PAYE entry is required. The app projects annual taxable income from the average of filled-in weeks, a default of 52 paid weeks, and the displayed exchange quote before any separate adjustment. Blank weeks are ignored. A zero you explicitly enter is counted. The 2027 SARS tax table and age-based rebates apply from 1 March 2026 to 28 February 2027. The default age band is under 65.
+
+Under Tax assumptions and overrides, adjust paid weeks and age or supply your total annual taxable income in rand after allowable deductions. Each pay scenario uses the estimated average tax rate to set aside a share of that payout. The estimate assumes no employer withholding or tax credits. It is not a tax return or an IRP6 calculation. The live quote is for planning, not tax-return conversion. No personal entries are saved or sent.
 
 - [SARS individual rates and rebates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/)
 - [SARS provisional tax](https://www.sars.gov.za/types-of-tax/provisional-tax/)
